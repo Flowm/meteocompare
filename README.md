@@ -173,7 +173,7 @@ pnpm test:watch      # interactive
 pnpm lint            # oxlint + oxfmt --check + vue-tsc (CI gate)
 pnpm lint:fix        # oxlint --fix + oxfmt --write (local autofix)
 
-pnpm dev:worker      # wrangler dev on :8080 — the real Worker serving dist/ (build first)
+pnpm dev:worker      # wrangler dev on :8787 — the real Worker serving dist/ (build first)
 pnpm test:worker     # the Worker's own vitest suite (runs in workerd)
 
 pnpm deploy          # build + wrangler deploy from worker/ (Cloudflare Workers)
@@ -183,8 +183,8 @@ pnpm deploy:preview  # build + upload a preview version aliased to the current c
 `pnpm dev` and `pnpm preview` proxy `/api` to production, so the locate flow works without a local Worker. To run against a local one instead:
 
 ```bash
-pnpm dev:worker                                        # wrangler dev on :8080
-METEOCOMPARE_API_PROXY=http://localhost:8080 pnpm dev  # frontend proxies /api → local worker
+pnpm dev:worker                                        # wrangler dev on :8787
+API_PROXY=http://localhost:8787 pnpm dev               # frontend proxies /api → local worker
 ```
 
 The lint script is the single quality gate — it runs the linter, asserts formatting, and type-checks in one command, for the SPA (`lint:web`) and the Worker package (`lint:worker`). A single `pnpm install` at the repository root installs both.
@@ -210,7 +210,7 @@ Browser geolocation raises a permission prompt, and an installed iOS home-screen
 
 The coordinates come straight from `request.cf`; the city name is only used as a label. A name-based geocoder lookup would add a round trip and a wrong-namesake failure mode without improving on the IP estimate it starts from.
 
-The client (`src/api/edgeGeo.ts`) treats anything but a JSON 200 as "no estimate": the Worker's 204 for an unplaceable IP, a plain static host answering with the SPA shell, a network error, or a reply slower than 2.5 s. In every such case the first tap falls straight through to GPS, so the button never dead-ends. `vite dev` and `vite preview` proxy `/api` to production (or to a local Worker via `METEOCOMPARE_API_PROXY`), so Vite's SPA fallback never answers an API path itself.
+The client (`src/api/edgeGeo.ts`) treats anything but a JSON 200 as "no estimate": the Worker's 204 for an unplaceable IP, a plain static host answering with the SPA shell, a network error, or a reply slower than 2.5 s. In every such case the first tap falls straight through to GPS, so the button never dead-ends. `vite dev` and `vite preview` proxy `/api` to production (or to a local Worker via `API_PROXY`), so Vite's SPA fallback never answers an API path itself.
 
 Privacy: the response is derived from the visitor's IP and is served `cache-control: no-store`, so neither the browser nor a shared cache can hand one visitor's city to the next. Nothing is logged by the endpoint itself.
 
