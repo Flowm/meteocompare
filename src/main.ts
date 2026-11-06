@@ -1,8 +1,9 @@
 import { createApp } from "vue";
 
 import "./style.css";
+import { usePWAUpdate } from "@/composables/usePWAUpdate";
+
 import App from "./App.vue";
-import { usePWAUpdate } from "./composables/usePWAUpdate";
 import { setupECharts } from "./echartsSetup";
 import { router } from "./router";
 
