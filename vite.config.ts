@@ -36,10 +36,10 @@ export default defineConfig({
   },
   preview: { port, strictPort: port !== undefined, proxy: apiProxy },
   build: {
-    // echarts is a large charting library that legitimately lands ~550 kB in its
-    // own dedicated chunk; raise the warning limit so that expected chunk doesn't
-    // trip the default 500 kB advisory.
-    chunkSizeWarningLimit: 600,
+    // Two vendor chunks are large by nature and each sits in its own group: posthog-js's
+    // self-contained build (`analytics`, ~740 kB) and echarts (`echarts`, ~550 kB).
+    // The limit sits just above them, so any other chunk that grows past it still warns.
+    chunkSizeWarningLimit: 800,
     rolldownOptions: {
       output: {
         codeSplitting: {
