@@ -66,6 +66,10 @@ body,
 }
 
 html {
+  /* Dark-only palette: tell the browser, so scrollbars and native form controls
+   * render dark too. */
+  color-scheme: dark;
+
   /* Modest viewport-relative scaling so the masthead breathes at large widths
    * without ballooning on small ones. */
   font-feature-settings: "ss01", "cv11";
