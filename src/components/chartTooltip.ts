@@ -4,9 +4,9 @@
 // closure reads `liveState()` on each hover, so flipping a series toggle never
 // becomes a reactive dep of the option compute (the chart's no-redraw trick).
 
-import type { DataVarId, HourlySeries } from "@/composables/hourlySeries";
 import { convertDelta, convertVar, type UnitPrefs } from "@/composables/useUnits";
 import type { ModelDef } from "@/domain/models";
+import type { DataVarId, HourlySeries } from "@/types/hourlySeries";
 
 import { CHART_VIEWS, type ChartViewId } from "./chartHelpers";
 import { paletteFor } from "./chartOption";

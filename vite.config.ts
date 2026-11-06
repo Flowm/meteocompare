@@ -19,11 +19,11 @@ const port = process.env.PORT ? Number(process.env.PORT) : undefined;
 // `/api/*` is served by the Worker in worker/, which neither `vite dev` nor
 // `vite preview` runs. Proxy it to production by default so the locate flow
 // works out of the box; point at a local worker with
-// METEOCOMPARE_API_PROXY=http://localhost:8080 (`pnpm dev:worker`). The proxy
+// API_PROXY=http://localhost:8787 (`pnpm dev:worker`). The proxy
 // also keeps Vite's SPA fallback from answering an api path with index.html.
 const apiProxy = {
   "/api": {
-    target: process.env.METEOCOMPARE_API_PROXY ?? "https://meteocompare.frcy.org",
+    target: process.env.API_PROXY ?? "https://meteocompare.frcy.org",
     changeOrigin: true,
   },
 };
@@ -36,10 +36,10 @@ export default defineConfig({
   },
   preview: { port, strictPort: port !== undefined, proxy: apiProxy },
   build: {
-    // echarts is a large charting library that legitimately lands ~550 kB in its
-    // own dedicated chunk; raise the warning limit so that expected chunk doesn't
-    // trip the default 500 kB advisory.
-    chunkSizeWarningLimit: 600,
+    // Two vendor chunks are large by nature and each sits in its own group: posthog-js's
+    // self-contained build (`analytics`, ~740 kB) and echarts (`echarts`, ~550 kB).
+    // The limit sits just above them, so any other chunk that grows past it still warns.
+    chunkSizeWarningLimit: 800,
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -94,6 +94,9 @@ export default defineConfig({
       },
       injectManifest: {
         globPatterns: ["**/*.{js,css,html,svg,png,ico,woff,woff2}"],
+        // weather-icons also ships its font as a 159 kB SVG for pre-2016 iOS. Every browser
+        // with a service worker takes the woff, so precaching the SVG only costs bandwidth.
+        globIgnores: ["**/weathericons-regular-webfont-*.svg"],
       },
       devOptions: {
         // enabled: true,
@@ -105,7 +108,8 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   test: {
-    environment: "jsdom",
+    // Tests that need a DOM opt in per file with `// @vitest-environment jsdom`.
+    environment: "node",
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });

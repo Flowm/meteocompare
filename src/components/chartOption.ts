@@ -7,10 +7,10 @@
 
 import type { EChartsOption, YAXisComponentOption } from "echarts";
 
-import type { DataVarId, HourlySeries } from "@/composables/hourlySeries";
 import { convertDelta, convertVar, unitLabel, type UnitPrefs } from "@/composables/useUnits";
 import { MODELS } from "@/domain/models";
 import type { ModelDef } from "@/domain/models";
+import type { DataVarId, HourlySeries } from "@/types/hourlySeries";
 
 import { buildDayRanges, findNowIndex, type ChartViewId } from "./chartHelpers";
 import {

@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
 
-import type { HourlySeries } from "@/composables/hourlySeries";
 import type { UnitPrefs } from "@/composables/useUnits";
 import type { AggregatePoint } from "@/domain/aggregate";
 import { getModel } from "@/domain/models";
 import { aggPoint, makeTimes } from "@/test/fixtures";
+import type { HourlySeries } from "@/types/hourlySeries";
 
 import { buildHourlyChartOption, visibilityPatches, type HourlyChartOptionArgs, type VisibilityState, type VisibilityToggle } from "./chartOption";
 

@@ -5,10 +5,10 @@ import type { ECharts } from "echarts/core";
 import { computed, nextTick, ref, watch } from "vue";
 import VChart from "vue-echarts";
 
-import type { DataVarId, HourlySeries } from "@/composables/hourlySeries";
 import { useChartCursor } from "@/composables/useChartCursor";
 import { useFittingRail } from "@/composables/useFittingRail";
 import { useUnits } from "@/composables/useUnits";
+import type { DataVarId, HourlySeries } from "@/types/hourlySeries";
 
 import { useChartControls } from "./chartControls";
 import { CHART_VIEWS, type ChartViewId } from "./chartHelpers";

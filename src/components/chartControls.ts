@@ -6,8 +6,8 @@
 
 import { computed, ref, watch, type ComputedRef, type Ref } from "vue";
 
-import type { DataVarId, HourlySeries } from "@/composables/hourlySeries";
 import { MODELS, type ModelDef } from "@/domain/models";
+import type { DataVarId, HourlySeries } from "@/types/hourlySeries";
 
 import { CHART_VIEWS, isVarActive as isVarActiveFor, nextCombinableView, type ChartViewId } from "./chartHelpers";
 
