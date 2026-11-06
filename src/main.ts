@@ -6,8 +6,6 @@ import { usePWAUpdate } from "./composables/usePWAUpdate";
 import { setupECharts } from "./echartsSetup";
 import { router } from "./router";
 
-usePWAUpdate({ autoUpdate: true });
-
 setupECharts();
 
 // Disable mobile Safari's pinch-to-zoom. The viewport meta (`user-scalable=no`)
@@ -17,3 +15,5 @@ setupECharts();
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 
 createApp(App).use(router).mount("#app");
+
+usePWAUpdate({ autoUpdate: true });
