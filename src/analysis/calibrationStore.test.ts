@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MIN_POINTS_PER_BAND } from "@/domain/calibration";

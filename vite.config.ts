@@ -105,7 +105,8 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   test: {
-    environment: "jsdom",
+    // Tests that need a DOM opt in per file with `// @vitest-environment jsdom`.
+    environment: "node",
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });

@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { init, type SeriesModel } from "echarts";
 import { describe, expect, it } from "vitest";
 

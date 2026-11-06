@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import { describe, it, expect, beforeEach } from "vitest";
 
 import { clearWeights, clearWeightsByKey, listWeights, loadWeights, saveWeights, setReach } from "./learnedWeightsStore";

@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { OPEN_METEO_API_KEY_STORAGE_KEY, buildOpenMeteoUrl, fetchOpenMeteo, getOpenMeteoApiKey } from "./openMeteo";
