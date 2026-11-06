@@ -8,13 +8,13 @@
 
 import { extractHourly as extractTruthHourly, type HistoricalWeatherResponse } from "@/api/omHistoricalWeather";
 import { extractHourlyByModel, type SingleRunsResponse } from "@/api/omSingleRuns";
-import type { DataVarId, HourlySeries } from "@/composables/hourlySeries";
 import { aggregateSeries } from "@/domain/aggregate";
 import { aggregateVariables, type VarSpec } from "@/domain/aggregateVariables";
 import { legacyNormalizedWeights } from "@/domain/legacyWeighting";
 import { MODEL_IDS, MODELS, type ModelDef } from "@/domain/models";
 import { buildModelScorecard, type ScorecardRow } from "@/domain/scorecard";
 import { buildDailyVerification, VERIFIED_VARIABLES, type DailyVerification, type VerifiedVariable } from "@/domain/verification";
+import type { DataVarId, HourlySeries } from "@/types/hourlySeries";
 import { shiftIsoTime } from "@/utils/date";
 
 /** The aggregation specs for the verified-variable set, derived from the single

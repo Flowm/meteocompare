@@ -3,7 +3,7 @@
 // hourly grid and the daily sunrise/sunset values, so simple string compare
 // and numeric ms math are both safe within a single response.
 
-import type { DataVarId } from "@/composables/hourlySeries";
+import type { DataVarId } from "@/types/hourlySeries";
 
 /** A selectable entry in the chart's variable strip. Most map 1:1 to a
  *  DataVarId; `temp_precip` is a composite overview that draws temperature

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nextTick, ref } from "vue";
 
-import type { HourlySeries } from "@/composables/hourlySeries";
+import type { HourlySeries } from "@/types/hourlySeries";
 
 import { useChartControls } from "./chartControls";
 import type { ChartViewId } from "./chartHelpers";

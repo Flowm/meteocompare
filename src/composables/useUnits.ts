@@ -1,7 +1,7 @@
 import { useLocalStorage } from "@vueuse/core";
 import { computed } from "vue";
 
-import type { DataVarId } from "./hourlySeries";
+import type { DataVarId } from "@/types/hourlySeries";
 
 export type TemperatureUnit = "c" | "f";
 export type PrecipitationUnit = "mm" | "in";
