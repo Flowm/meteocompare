@@ -94,6 +94,9 @@ export default defineConfig({
       },
       injectManifest: {
         globPatterns: ["**/*.{js,css,html,svg,png,ico,woff,woff2}"],
+        // weather-icons also ships its font as a 159 kB SVG for pre-2016 iOS. Every browser
+        // with a service worker takes the woff, so precaching the SVG only costs bandwidth.
+        globIgnores: ["**/weathericons-regular-webfont-*.svg"],
       },
       devOptions: {
         // enabled: true,
