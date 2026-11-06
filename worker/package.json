@@ -8,7 +8,7 @@
     "deploy": "wrangler deploy",
     "deploy:preview": "wrangler versions upload --preview-alias preview-$(git rev-parse --short=8 HEAD)",
     "dev": "wrangler dev --port 8787",
-    "generate-types": "wrangler types src/worker-configuration.d.ts",
+    "generate-types": "wrangler types src/worker-configuration.d.ts --env-file /dev/null",
     "lint": "pnpm generate-types && oxlint && oxfmt --check && tsc --noEmit",
     "lint:fix": "oxlint --fix && oxfmt --write",
     "test": "pnpm generate-types && vitest run",
