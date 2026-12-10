@@ -46,12 +46,8 @@ const fmtRange = (s: ModelSampleStats): string =>
           >
             {{ bl }}
           </th>
-          <th scope="col" class="border-ink-700/60 border-b border-l px-2 py-2 text-right font-normal">
-            MAE&nbsp;<span class="text-paper-500">({{ tempUnit }})</span>
-          </th>
-          <th scope="col" class="border-ink-700/60 border-b px-2 py-2 text-right font-normal">
-            Amount&nbsp;<span class="text-paper-500">({{ precipUnit }})</span>
-          </th>
+          <th scope="col" class="border-ink-700/60 border-b border-l px-2 py-2 text-right font-normal">MAE&nbsp;<span class="text-paper-500">({{ tempUnit }})</span></th>
+          <th scope="col" class="border-ink-700/60 border-b px-2 py-2 text-right font-normal">Amount&nbsp;<span class="text-paper-500">({{ precipUnit }})</span></th>
           <th scope="col" class="border-ink-700/60 border-b border-l px-2 py-2 text-right font-normal">Timing</th>
         </tr>
       </thead>
