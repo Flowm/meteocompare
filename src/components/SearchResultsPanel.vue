@@ -85,9 +85,7 @@ const ACTIVE_CLASS = "bg-ink-800 shadow-[inset_2px_0_0_var(--color-sodium-300)]"
         @mouseenter="emit('hover', i)"
       >
         <span class="text-sodium-300">★</span>
-        <span class="text-paper-100 truncate"
-          >{{ f.name }}<span v-if="f.detail" class="text-paper-400">, {{ f.detail }}</span></span
-        >
+        <span class="text-paper-100 truncate">{{ f.name }}<span v-if="f.detail" class="text-paper-400">, {{ f.detail }}</span></span>
       </button>
     </template>
 
@@ -105,9 +103,7 @@ const ACTIVE_CLASS = "bg-ink-800 shadow-[inset_2px_0_0_var(--color-sodium-300)]"
         @mouseenter="emit('hover', favourites.length + i)"
       >
         <span class="text-paper-400">↻</span>
-        <span class="text-paper-100 truncate"
-          >{{ r.name }}<span v-if="r.detail" class="text-paper-400">, {{ r.detail }}</span></span
-        >
+        <span class="text-paper-100 truncate">{{ r.name }}<span v-if="r.detail" class="text-paper-400">, {{ r.detail }}</span></span>
       </button>
     </template>
   </PopoverPanel>

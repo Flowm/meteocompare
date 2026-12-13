@@ -225,9 +225,7 @@ const caretClass = (key: SortKey): string => (sortKey.value === key ? "text-sodi
                 @click="setSort(col)"
               >
                 <span class="inline-block w-2 text-center text-[8px] transition-opacity" :class="caretClass(col.key)">{{ caret(col.key) }}</span>
-                <span
-                  >{{ col.label }}<span v-if="col.unit" class="text-paper-500">&nbsp;({{ unitOf(col.unit) }})</span></span
-                >
+                <span>{{ col.label }}<span v-if="col.unit" class="text-paper-500">&nbsp;({{ unitOf(col.unit) }})</span></span>
               </button>
             </th>
           </template>
