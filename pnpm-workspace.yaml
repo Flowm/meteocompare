@@ -24,3 +24,5 @@ allowBuilds:
 permissions:
   posthog-js:
     skills: false
+  vue-router:
+    skills: false
