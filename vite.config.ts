@@ -37,9 +37,9 @@ export default defineConfig({
   preview: { port, strictPort: port !== undefined, proxy: apiProxy },
   build: {
     // Two vendor chunks are large by nature and each sits in its own group: posthog-js's
-    // self-contained build (`analytics`, ~740 kB) and echarts (`echarts`, ~550 kB).
+    // self-contained build (`analytics`, ~845 kB) and echarts (`echarts`, ~550 kB).
     // The limit sits just above them, so any other chunk that grows past it still warns.
-    chunkSizeWarningLimit: 800,
+    chunkSizeWarningLimit: 900,
     rolldownOptions: {
       output: {
         codeSplitting: {
