@@ -11,7 +11,7 @@
     "import/no-unassigned-import": [
       "warn",
       {
-        "allow": ["**/*.css"]
+        "allow": ["**/*.css", "@/composables/usePostHog"]
       }
     ],
     "no-console": "off",
