@@ -19,4 +19,6 @@
   "observability": {
     "enabled": true,
   },
+  // Branch previews (`wrangler preview`) need this block. They inherit no variables, bindings or secrets.
+  "previews": {},
 }
