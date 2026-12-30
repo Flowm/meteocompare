@@ -1,0 +1,29 @@
+name: Preview cleanup
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+# CI's group: cancels a preview that is still deploying.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  delete:
+    # Forks get no preview, as they can't access the deploy secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm ci
+      # 10025: the PR never got a preview, for example because its tests failed.
+      - run: |
+          out=$(pnpm exec wrangler preview delete --skip-confirmation 2>&1) ||
+            grep -q "code: 10025" <<< "$out" || { echo "$out"; exit 1; }
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

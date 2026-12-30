@@ -12,7 +12,7 @@ afterEach(() => {
 
 test.each([
   ["https://meteocompare.frcy.org/verify", "test", true],
-  ["https://preview-1234abcd-meteocompare.example.workers.dev/", "test", true],
+  ["https://fix-chart-meteocompare.example.workers.dev/", "test", true],
   ["http://localhost:5173/", "test", false],
   ["http://localhost:5173/?ref=meteocompare", "test", false],
   ["https://meteocompare.frcy.org/", "", false],

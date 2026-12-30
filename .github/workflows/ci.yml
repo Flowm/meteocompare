@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+# A new push cancels the PR's previous run, whose preview it would replace. preview-cleanup.yml joins
+# the group, so nothing deploys after the preview is deleted. Pushes to main are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -49,68 +54,25 @@ jobs:
           VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
           VITE_POSTHOG_API_HOST: ${{ secrets.VITE_POSTHOG_API_HOST }}
           VITE_POSTHOG_UI_HOST: ${{ secrets.VITE_POSTHOG_UI_HOST }}
-      # First 8 chars of the PR head commit form the preview alias, so the URL is
-      # reproducible from a commit (and matches `pnpm deploy:preview` locally).
-      # Cloudflare requires the alias to start with a lowercase letter (a bare SHA
-      # beginning with a hex digit is rejected — API code 10021), so prefix `preview-`.
-      - id: meta
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: echo "sha=${HEAD_SHA:0:8}" >> "$GITHUB_OUTPUT"
-      # Upload a new Worker version without promoting it to production. The
-      # --preview-alias mints a stable URL (preview-<sha>-meteocompare.<subdomain>.workers.dev).
-      # The Worker (and its wrangler.jsonc) live in worker/; the built SPA in
-      # ../dist is uploaded as its static assets.
+      # Wrangler names the preview after the PR branch.
       - id: preview
-        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          packageManager: pnpm
-          workingDirectory: worker
-          command: versions upload --preview-alias preview-${{ steps.meta.outputs.sha }}
-      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        run: |
+          pnpm --filter meteocompare-worker deploy:preview
+          url=$(jq -er 'select(.type == "preview").preview_urls[0]' "$WRANGLER_OUTPUT_FILE_PATH")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
         env:
-          PREVIEW_URL: ${{ steps.preview.outputs.deployment-url }}
-          SHA: ${{ steps.meta.outputs.sha }}
-        with:
-          script: |
-            const marker = '<!-- meteocompare-preview -->';
-            // wrangler-action returns the per-version URL (https://<8-hex>-<worker>.<sub>.workers.dev);
-            // swap the version prefix for our commit alias to get the URL deploy:preview reproduces.
-            const sha = process.env.SHA;
-            const versionUrl = process.env.PREVIEW_URL;
-            const aliasUrl = versionUrl
-              ? versionUrl.replace(/^https:\/\/[0-9a-f]{8}-/, `https://preview-${sha}-`)
-              : '';
-            const body = [
-              marker,
-              '### ⛅ Preview deployment',
-              '',
-              aliasUrl ? `This PR is live at ${aliasUrl}` : 'Preview upload finished but no URL was reported.',
-              '',
-              `_Commit \`${sha}\` — reproduce locally with \`pnpm deploy:preview\`._`,
-            ].join('\n');
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const existing = comments.find((c) => c.body?.includes(marker));
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.json
+      - run: gh pr comment "$PR" --edit-last --create-if-none --body "$BODY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BODY: |
+            ### ⛅ Preview deployment
+
+            This PR is live at ${{ steps.preview.outputs.url }}
+
+            Commit ${{ github.event.pull_request.head.sha }}
   deploy:
     needs: [lint, test]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

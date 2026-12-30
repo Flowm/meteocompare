@@ -177,7 +177,7 @@ pnpm dev:worker      # wrangler dev on :8787 — the real Worker serving dist/ (
 pnpm test:worker     # the Worker's own vitest suite (runs in workerd)
 
 pnpm deploy          # build + wrangler deploy from worker/ (Cloudflare Workers)
-pnpm deploy:preview  # build + upload a preview version aliased to the current commit
+pnpm deploy:preview  # build + deploy a preview of the current branch
 ```
 
 `pnpm dev` and `pnpm preview` proxy `/api` to production, so the locate flow works without a local Worker. To run against a local one instead:
@@ -223,7 +223,7 @@ Pushes to `main` deploy to production automatically via the `deploy` job in CI, 
 
 ### PR previews
 
-Every pull request gets its own preview deployment. The `preview` job in CI uploads a new Worker version with `wrangler versions upload` (without promoting it to production), aliased to the first 8 chars of the head commit, and posts a sticky comment with the URL — `<sha>-meteocompare.<subdomain>.workers.dev`. The alias is derived from the commit, so `pnpm deploy:preview` mints the same URL from your machine.
+Every pull request gets its own preview deployment. The `preview` job in CI deploys it with [`wrangler preview`](https://developers.cloudflare.com/workers/previews/), separately from production, and posts a comment with the URL: `<branch>-meteocompare.<subdomain>.workers.dev`, with slashes in the branch name turned into dashes. Each push updates the preview, and closing the PR deletes it. `pnpm deploy:preview` deploys to the same URL from your machine.
 
 Requirements (one-time):
 

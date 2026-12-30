@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "deploy": "wrangler deploy",
-    "deploy:preview": "wrangler versions upload --preview-alias preview-$(git rev-parse --short=8 HEAD)",
+    "deploy:preview": "wrangler preview",
     "dev": "wrangler dev --port 8787",
     "generate-types": "wrangler types src/worker-configuration.d.ts --env-file /dev/null",
     "lint": "pnpm generate-types && oxlint && oxfmt --check && tsc --noEmit",
